@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>AE Z-Image Studio Setup</title>
+<style>
+  :root { --bg:#0d0e11; --panel:#15171c; --line:#262932; --fg:#e6e8ee; --muted:#9aa0ad; --faint:#6b7180; --acc:#a5b4ff; --ok:#6fd49a; --warn:#f2c36b; --bad:#ff7a7a; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; background:var(--bg); color:var(--fg); font:13.5px/1.5 "Segoe UI",system-ui,sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:12px; padding:16px 22px; border-bottom:1px solid var(--line); }
+  header img { width:38px; height:38px; }
+  header .t { font-weight:600; font-size:15px; } header .s { color:var(--faint); font-size:12px; }
+  header .lang { margin-left:auto; }
+  main { flex:1; overflow:auto; padding:20px 22px; }
+  footer { display:flex; gap:10px; justify-content:flex-end; padding:14px 22px; border-top:1px solid var(--line); }
+  button { font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--fg); padding:8px 16px; cursor:pointer; }
+  button.primary { background:var(--acc); color:#11131a; border-color:var(--acc); font-weight:600; }
+  button:disabled { opacity:.45; cursor:default; }
+  .lang button { padding:3px 9px; font-size:12px; } .lang button.on { border-color:var(--acc); color:var(--acc); }
+  h2 { font-size:16px; margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .h { color:var(--faint); font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px; }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:3px 0; } .kv span:first-child { color:var(--muted); } .kv span:last-child { text-align:right; }
+  .note { border-radius:10px; padding:10px 12px; margin-top:14px; border:1px solid var(--line); }
+  .note.ok { border-color:#2f5b43; background:#13241b; } .note.warn { border-color:#5e4b22; background:#251f12; } .note.bad { border-color:#5e2a2a; background:#261414; }
+  .row { display:flex; gap:8px; align-items:center; }
+  input[type=text] { flex:1; font:inherit; background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  label.chk { display:flex; gap:10px; align-items:flex-start; margin:12px 0 0; cursor:pointer; } label.chk input { margin-top:3px; }
+  .small { color:var(--muted); font-size:12px; } a { color:var(--acc); cursor:pointer; }
+  .steps { display:grid; grid-template-columns:1fr; gap:4px; margin-bottom:12px; }
+  .st { display:flex; gap:10px; align-items:center; color:var(--faint); } .st i { width:16px; text-align:center; font-style:normal; }
+  .st.run { color:var(--fg); } .st.run i { color:var(--acc); animation:p 1s infinite; } .st.ok { color:var(--muted); } .st.ok i { color:var(--ok); }
+  .st.fail i, .st.fail { color:var(--bad); } .st .n { margin-left:auto; color:var(--faint); font-size:12px; }
+  @keyframes p { 50% { opacity:.3; } }
+  #log { background:#08090b; border:1px solid var(--line); border-radius:10px; height:300px; overflow:auto; padding:10px 12px; font:12px/1.45 Consolas,"Cascadia Mono",monospace; color:#c8ccd6; white-space:pre-wrap; word-break:break-all; }
+  .done img.test { max-height:300px; border-radius:10px; border:1px solid var(--line); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="">
+  <div><div class="t">AE Z-Image Studio</div><div class="s" data-t="by"></div></div>
+  <div class="lang row"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</header>
+
+<main>
+  <!-- 1. welcome -->
+  <section id="p1">
+    <h2 data-t="welcome"></h2>
+    <p class="small" data-t="intro"></p>
+    <div class="grid">
+      <div class="card"><div class="h" data-t="this_pc"></div><div id="sys"><span class="small" data-t="reading"></span></div></div>
+      <div class="card"><div class="h" data-t="dev_pc"></div>
+        <div class="kv"><span>GPU</span><span>NVIDIA GeForce RTX 5060 Laptop GPU</span></div>
+        <div class="kv"><span>VRAM</span><span>8 GB (compute 12.0, sm_120)</span></div>
+        <div class="kv"><span>CPU</span><span>Intel Core i7-13700HX</span></div>
+        <div class="kv"><span>RAM</span><span>64 GB</span></div>
+        <div class="kv"><span data-t="time"></span><span>768×1344: 23.5 s</span></div>
+      </div>
+    </div>
+    <div id="plan" class="note"></div>
+  </section>
+
+  <!-- 2. location and options -->
+  <section id="p2" class="hidden">
+    <h2 data-t="where"></h2>
+    <p class="small" data-t="where_b"></p>
+    <div class="row"><input id="parent" type="text" readonly><button id="browse" data-t="browse"></button></div>
+    <div id="target" class="note"></div>
+    <label class="chk" id="cudnnBox"><input id="cudnn" type="checkbox" checked><span><b>NVIDIA cuDNN</b> — <span data-t="cudnn"></span>
+      <a id="cudnnLic">NVIDIA cuDNN license</a></span></label>
+    <label class="chk"><input id="test" type="checkbox" checked><span data-t="test"></span></label>
+    <label class="chk"><input id="haveModels" type="checkbox"><span data-t="have_models"></span></label>
+    <div id="modelsRow" class="row hidden" style="margin-top:8px"><input id="models" type="text" readonly><button id="browseModels" data-t="browse"></button></div>
+    <p class="small" style="margin-top:14px" data-t="sizes"></p>
+  </section>
+
+  <!-- 3. install -->
+  <section id="p3" class="hidden">
+    <h2 data-t="installing"></h2>
+    <div class="steps" id="steps"></div>
+    <div id="log"></div>
+  </section>
+
+  <!-- 4. done -->
+  <section id="p4" class="hidden done">
+    <h2 id="doneTitle"></h2>
+    <p id="doneText"></p>
+    <img id="testImg" class="test hidden" alt="">
+  </section>
+</main>
+
+<footer>
+  <button id="back" class="hidden" data-t="back"></button>
+  <button id="next" class="primary" data-t="next"></button>
+</footer>
+
+<script>
+const T = {
+ tr: { by:"by Alp Efendi", welcome:"Kuruluma hoş geldiniz", intro:"Bu sihirbaz orijinal z-image-turbo-pascal-4gb projesini (alexturkey, Apache 2.0) git ile kurar, modelleri ve ekran kartınıza uygun motoru internetten indirir, ardından AE Z-Image Studio görsel arayüzünü kurar. Kurulum programının içinde model veya motor yoktur; hepsi indirilir.",
+  this_pc:"Bu bilgisayar", dev_pc:"Geliştiricinin test sistemi", reading:"Okunuyor…", time:"Bir görsel", gpu_none:"NVIDIA ekran kartı bulunamadı",
+  plan_pascal:"GTX 10 serisi (Pascal): orijinal projenin motoru kurulacak. Ölçülen kart: GTX 1050 Ti 4 GB.",
+  plan_sm120:"RTX 50 serisi (Blackwell): AE sm_120 motoru kurulacak. RTX 5060 Laptop 8 GB üzerinde ölçüldü.",
+  plan_turing:"RTX 20/30/40 veya GTX 16 serisi: AE Turing–Ada motoru kurulacak. Bu kartlarda test edilmedi; kurulum sonunda bir test görseli üretilir.",
+  plan_none:"Bu ekran kartı desteklenmiyor (NVIDIA GTX 10 serisi veya RTX 20 ve üstü gerekir). Kurulum yapılamaz.",
+  driver:"Sürücünüz CUDA 13 desteklemiyor. Kurulumdan önce NVIDIA sürücüsünü güncelleyin.", vram:"4 GB'tan az ekran belleği: test edilmedi.", ram:"16 GB'tan az RAM: test edilmedi, yavaş olabilir.",
+  not_ready:"Bu kurulum programının sürüm dosyası henüz hazır değil (geliştirici sürümü).",
+  where:"Kurulum yeri", where_b:"Bir klasör seçin. Proje bu klasörün içine z-image-turbo-pascal-4gb adıyla kurulur. Orijinal projeyi daha önce kurduysanız o klasörü seçin: eksikler tamamlanır, mevcut dosyalarınız korunur.",
+  browse:"Gözat…", st_new:"Yeni kurulum: ", st_repo:"Orijinal proje bulundu; eksikleri tamamlanacak, AE Z-Image Studio eklenecek: ", st_studio:"AE Z-Image Studio zaten kurulu; kontrol edilip güncellenecek: ",
+  st_blocked:"Bu adda bir klasör var ama orijinal proje değil. Başka bir yer seçin: ", free:"Boş alan", low_disk:"Yetersiz boş alan: en az 14 GB gerekir.",
+  cudnn:"VAE aşamasını hızlandırır. NVIDIA'nın sunucusundan indirilir (~367 MiB), NVIDIA lisansına tabidir; lisansın tüm şartlarını kabul etmeyen kişi SDK'yı indirmemeli, kurmamalı ve kullanmamalıdır. İşareti kaldırırsanız atlanır.",
+  test:"Kurulum sonunda bir test görseli üret (motorun çalıştığını ve bir görselin ne kadar sürdüğünü gösterir)", have_models:"Model dosyalarını zaten indirdim (klasörünü seçin; yeniden indirilmez)",
+  sizes:"İndirilecekler: modeller ≈ 11,2 GB (Hugging Face), motor 0,6–1,4 GB, arayüz birkaç MB, Python paketleri. Modeller SSD'de olmalıdır.",
+  installing:"Kuruluyor", back:"Geri", next:"İleri", install:"Kur", retry:"Tekrar dene", close:"Kapat", open:"AE Z-Image Studio'yu aç",
+  s_prereq:"Git, Python ve Visual C++ kontrolü", s_repo:"Orijinal proje (git)", s_models:"Modeller (orijinal setup.py)", s_engine:"Motor", s_studio:"AE Z-Image Studio arayüzü",
+  s_venv:"Python ortamı", s_settings:"Bu karta göre ayarlar", s_test:"Test görseli", s_shortcut:"Masaüstü kısayolu",
+  done_ok:"Kurulum tamamlandı", done_text:"AE Z-Image Studio açılıyor. Masaüstündeki kısayolla istediğiniz zaman açabilirsiniz.", test_time:"Test görseli: ",
+  test_fail:"Test görseli üretilemedi; ayrıntılar logda. Uygulama yine açılır, orada tekrar deneyebilirsiniz.", done_bad:"Kurulum tamamlanamadı" },
+ en: { by:"by Alp Efendi", welcome:"Welcome to setup", intro:"This wizard installs the original z-image-turbo-pascal-4gb project (alexturkey, Apache 2.0) with git, downloads the models and the engine for your graphics card, then installs the AE Z-Image Studio interface. The setup program contains no models or engines; everything is downloaded.",
+  this_pc:"This computer", dev_pc:"Developer's test system", reading:"Reading…", time:"One picture", gpu_none:"No NVIDIA graphics card found",
+  plan_pascal:"GTX 10 series (Pascal): the original project's engine will be installed. Measured card: GTX 1050 Ti 4 GB.",
+  plan_sm120:"RTX 50 series (Blackwell): the AE sm_120 engine will be installed. Measured on an RTX 5060 Laptop 8 GB.",
+  plan_turing:"RTX 20/30/40 or GTX 16 series: the AE Turing–Ada engine will be installed. Not tested on these cards; setup makes a test picture at the end.",
+  plan_none:"This graphics card is not supported (needs NVIDIA GTX 10 series or RTX 20 and newer). Setup cannot continue.",
+  driver:"Your driver does not support CUDA 13. Update the NVIDIA driver before installing.", vram:"Less than 4 GB of graphics memory: not tested.", ram:"Less than 16 GB of RAM: not tested, may be slow.",
+  not_ready:"This setup program's release file is not ready yet (developer build).",
+  where:"Install location", where_b:"Choose a folder. The project is installed inside it as z-image-turbo-pascal-4gb. If you already installed the original project, choose that folder: missing parts are added and your files are kept.",
+  browse:"Browse…", st_new:"New install: ", st_repo:"Original project found; missing parts will be added, plus AE Z-Image Studio: ", st_studio:"AE Z-Image Studio is already installed; it will be checked and updated: ",
+  st_blocked:"A folder with this name exists but it is not the original project. Choose another place: ", free:"Free space", low_disk:"Not enough free space: at least 14 GB is needed.",
+  cudnn:"Speeds up the VAE stage. Downloaded from NVIDIA's server (~367 MiB) under NVIDIA's license; whoever does not accept all its terms must not download, install or use the SDK. Untick to skip.",
+  test:"Make a test picture at the end (shows that the engine runs and how long a picture takes)", have_models:"I already downloaded the model files (choose their folder; they are not downloaded again)",
+  sizes:"Downloads: models ≈ 11.2 GB (Hugging Face), engine 0.6–1.4 GB, interface a few MB, Python packages. Keep the models on an SSD.",
+  installing:"Installing", back:"Back", next:"Next", install:"Install", retry:"Retry", close:"Close", open:"Open AE Z-Image Studio",
+  s_prereq:"Git, Python and Visual C++", s_repo:"Original project (git)", s_models:"Models (original setup.py)", s_engine:"Engine", s_studio:"AE Z-Image Studio interface",
+  s_venv:"Python environment", s_settings:"Settings for this card", s_test:"Test picture", s_shortcut:"Desktop shortcut",
+  done_ok:"Setup is complete", done_text:"AE Z-Image Studio is opening. You can open it any time with the desktop shortcut.", test_time:"Test picture: ",
+  test_fail:"The test picture could not be made; details are in the log. The app still opens and you can try there.", done_bad:"Setup did not finish" } };
+const STEPS = ["prereq","repo","models","engine","studio","venv","settings","test","shortcut"];
+const { invoke } = window.__TAURI__.core, { listen } = window.__TAURI__.event;
+let L = navigator.language.startsWith("tr") ? "tr" : "en", page = 1, info = null, target = null, busy = false, result = null;
+const $ = (id) => document.getElementById(id), t = (k) => T[L][k] ?? k;
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" })[c]);
+
+function paint() {
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach((e) => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-l]").forEach((b) => b.classList.toggle("on", b.dataset.l === L));
+  renderInfo(); renderTarget(); renderSteps();
+  $("next").textContent = page === 2 ? t("install") : page === 3 ? t("retry") : page === 4 ? (result?.ok ? t("close") : t("retry")) : t("next");
+}
+function renderInfo() {
+  if (!info) return;
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${esc(v || "—")}</span></div>`;
+  $("sys").innerHTML = info.gpu ? kv("GPU", info.gpu) + kv("VRAM", `${(info.vram_mib / 1024).toFixed(0)} GB (compute ${info.cc})`)
+    + kv("Driver", `${info.driver} (CUDA ${info.cuda_max})`) + kv("CPU", info.cpu) + kv("RAM", `${info.ram_gb} GB`) + kv("Windows", info.os)
+    : kv("GPU", t("gpu_none")) + kv("CPU", info.cpu) + kv("RAM", `${info.ram_gb} GB`);
+  const p = info.plan, msg = [];
+  let cls = p.engine === "none" ? "bad" : p.tested ? "ok" : "warn";
+  msg.push(t({ pascal:"plan_pascal", sm120:"plan_sm120", "turing-ada":"plan_turing" }[p.engine] ?? "plan_none"));
+  if (!p.driver_ok) { msg.push(t("driver")); cls = "bad"; }
+  if (info.gpu && info.vram_mib < 4000) { msg.push(t("vram")); if (cls === "ok") cls = "warn"; }
+  if (info.ram_gb && info.ram_gb < 15) { msg.push(t("ram")); if (cls === "ok") cls = "warn"; }
+  if (!info.release_ready) { msg.push(t("not_ready")); cls = "bad"; }
+  $("plan").className = "note " + cls; $("plan").innerHTML = msg.map(esc).join("<br>");
+}
+function canInstall() { return info && info.plan.engine !== "none" && info.plan.driver_ok && info.release_ready; }
+function renderTarget() {
+  if (!target) return;
+  const bad = target.state === "blocked" || target.free_gb < 14;
+  $("target").className = "note " + (bad ? "bad" : target.state === "new" ? "ok" : "warn");
+  $("target").innerHTML = esc(t("st_" + target.state)) + "<b>" + esc(target.dir) + "</b><br>" + esc(t("free")) + ": "
+    + target.free_gb.toFixed(0) + " GB" + (target.free_gb < 14 ? "<br>" + esc(t("low_disk")) : "");
+  $("cudnnBox").classList.toggle("hidden", info?.plan.engine !== "pascal");
+}
+async function setParent(p) { $("parent").value = p; target = await invoke("inspect", { chosen: p }); renderTarget(); gate(); }
+function gate() {
+  $("next").disabled = busy || (page === 1 && !canInstall())
+    || (page === 2 && (!target || target.state === "blocked" || target.free_gb < 14 || ($("haveModels").checked && !$("models").value)));
+}
+function renderSteps() {
+  $("steps").innerHTML = STEPS.map((s) => `<div class="st" id="st-${s}"><i>•</i><span>${esc(t("s_" + s))}</span><span class="n"></span></div>`).join("");
+  Object.entries(stepState).forEach(([id, v]) => setStep(id, v.state, v.note));
+}
+const stepState = {};
+function setStep(id, state, note) {
+  stepState[id] = { state, note };
+  const e = $("st-" + id); if (!e) return;
+  e.className = "st " + state; e.querySelector("i").textContent = { run:"●", ok:"✓", fail:"✕", skip:"–" }[state] ?? "•";
+  e.querySelector(".n").textContent = note || "";
+}
+let lastProgress = false;
+function log(line) {
+  const box = $("log"), prog = /^[#\s]*\d{1,3}(\.\d)?%\s*$/.test(line) || /^\s*#+\s*\d/.test(line);
+  if (prog && lastProgress && box.lastChild) box.lastChild.textContent = line + "\n";
+  else { const d = document.createElement("div"); d.textContent = line; box.appendChild(d); }
+  lastProgress = prog;
+  while (box.childNodes.length > 2000) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+function show(n) {
+  page = n; [1, 2, 3, 4].forEach((i) => $("p" + i).classList.toggle("hidden", i !== n));
+  $("back").classList.toggle("hidden", n !== 2); paint(); gate();
+}
+function start() {
+  busy = true; result = null; Object.keys(stepState).forEach((k) => delete stepState[k]); show(3); $("log").textContent = "";
+  invoke("install", { opts: { dir: target.dir, engine: info.plan.engine, cudnn: $("cudnn").checked,
+    models_dir: $("haveModels").checked ? $("models").value : null, test_image: $("test").checked } });
+}
+listen("log", (e) => log(e.payload));
+listen("step", (e) => setStep(e.payload.id, e.payload.state, e.payload.note));
+listen("finished", async (e) => {
+  busy = false; result = e.payload;
+  if (!result.ok) { $("next").textContent = t("retry"); gate(); return; }
+  show(4);
+  $("doneTitle").textContent = t("done_ok");
+  let txt = t("done_text");
+  if (result.seconds) txt += " " + t("test_time") + result.seconds.toFixed(0) + " s.";
+  if (result.test_failed) txt += " " + t("test_fail");
+  $("doneText").textContent = txt;
+  if (result.image) { $("testImg").src = result.image; $("testImg").classList.remove("hidden"); }
+  try { await invoke("launch", { dir: result.dir }); } catch (err) { log(String(err)); }
+});
+
+$("next").onclick = () => {
+  if (page === 1) show(2);
+  else if (page === 2 || page === 3) start();
+  else if (page === 4) window.close();
+};
+$("back").onclick = () => show(1);
+$("browse").onclick = async () => { const p = await invoke("pick_folder"); if (p) setParent(p); };
+$("browseModels").onclick = async () => { const p = await invoke("pick_folder"); if (p) { $("models").value = p; gate(); } };
+$("haveModels").onchange = () => { $("modelsRow").classList.toggle("hidden", !$("haveModels").checked); gate(); };
+$("cudnnLic").onclick = () => invoke("open_url", { url: "https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/eula.html" });
+document.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => { L = b.dataset.l; paint(); });
+
+paint(); gate();
+invoke("system_info").then((i) => { info = i; setParent(i.default_parent); paint(); gate(); });
+</script>
+</body>
+</html>

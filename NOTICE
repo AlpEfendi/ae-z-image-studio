@@ -1,0 +1,14 @@
+AE Z-Image Studio
+Copyright 2026 Alp Efendi
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository holds only the AE Z-Image Studio files (interface, desktop app, setup program,
+engine build scripts). It works on top of the z-image-turbo-pascal-4gb project by alexturkey
+(https://github.com/alexturkey/z-image-turbo-pascal-4gb, Apache 2.0, Copyright 2026 Ali Haydar Ozturk),
+which the setup program downloads with git clone and does not change.
+
+The engine zips in the releases are built from stable-diffusion.cpp and ggml (MIT) with that
+project's patches, and contain NVIDIA CUDA runtime and cuBLAS DLLs redistributed under the
+NVIDIA CUDA Toolkit End User License Agreement (https://docs.nvidia.com/cuda/eula/).
+See AE-NOTICE.md for details.

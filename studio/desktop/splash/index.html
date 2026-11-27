@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>AE Z-Image Studio</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0d0e11; color: #c9ccd6; font: 14px system-ui, "Segoe UI", sans-serif; }
+  body { display: grid; place-items: center; }
+  .box { text-align: center; max-width: 520px; padding: 24px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #a5b4ff; margin: 0 auto 16px; animation: p 1.2s ease-in-out infinite; }
+  @keyframes p { 50% { opacity: .25; } }
+  #msg { white-space: pre-line; }
+  .err .dot { animation: none; background: #ff7a7a; }
+</style>
+<div class="box"><div class="dot"></div><div id="msg">AE Z-Image Studio başlatılıyor…</div></div>
+</html>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AE Z-Image Studio",
+  "mainBinaryName": "AE Z-Image Studio",
+  "version": "1.0.0",
+  "identifier": "com.alpefendi.zimagestudio",
+  "build": { "frontendDist": "splash" },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": false,
+    "publisher": "Alp Efendi",
+    "copyright": "Copyright 2026 Alp Efendi. Apache License 2.0.",
+    "icon": ["../frontend/public/app.ico", "../frontend/public/icon-512.png"]
+  }
+}

@@ -1,0 +1,16 @@
+.venv/
+data/
+logs/
+thumbnails/
+config/settings.json
+frontend/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+desktop/target/
+desktop/node_modules/
+desktop/gen/
+installer/target/
+installer/gen/
+installer/dist/

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The wizard page may listen to install progress events and call the wizard's own commands.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-close"]
+}

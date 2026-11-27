@@ -1,0 +1,22 @@
+{
+  "note": "Written by make-release.ps1. Download addresses and sha256 of every file the setup fetches from this app's GitHub release.",
+  "repo": "https://github.com/AlpEfendi/ae-z-image-studio",
+  "version": "1.0.0",
+  "assets": {
+    "studio": {
+      "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/ae-studio.zip",
+      "size": 3733544,
+      "sha256": "8eb69489da28a583c4d45c1245a0159214864b0d2792b9255df1e4b5055ead9f"
+    },
+    "engine-sm120": {
+      "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/engine-sm120.zip",
+      "size": 487982815,
+      "sha256": "3c23704d7b8a265c2c355c7d333c92cac34e65c4d7048ae57fb2bbae5d7c436a"
+    },
+    "engine-turing-ada": {
+      "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/engine-turing-ada.zip",
+      "size": 537514195,
+      "sha256": "0e9420fab0c022f23305be5cda17b231db21e8e4b183fc1e9187433613c2f53f"
+    }
+  }
+}
