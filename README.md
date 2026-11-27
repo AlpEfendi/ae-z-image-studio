@@ -25,8 +25,8 @@ AE Z-Image Studio, [alexturkey/z-image-turbo-pascal-4gb](https://github.com/alex
 <p align="center"><img src="images/studio-gallery.png" width="800" alt="Galeri"></p>
 
 ### Kurulum
-1. [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases) sayfasından `AE Z-Image Studio Setup.exe` dosyasını indir (yaklaşık 4 MB).
-2. Çalıştır. Program kod imzalı olmadığı için Windows SmartScreen uyarı verebilir: "Ek bilgi" ve ardından "Yine de çalıştır". Dosyanın değişmediğini kontrol etmek için PowerShell'de `Get-FileHash ".\AE Z-Image Studio Setup.exe"` çalıştır ve çıkan değeri sürüm sayfasındaki `SHA256SUMS.txt` ile karşılaştır.
+1. [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases) sayfasından `AE.Z-Image.Studio.Setup.exe` dosyasını indir (yaklaşık 4 MB).
+2. Çalıştır. Program kod imzalı olmadığı için Windows SmartScreen uyarı verebilir: "Ek bilgi" ve ardından "Yine de çalıştır". Dosyanın değişmediğini kontrol etmek için PowerShell'de `Get-FileHash ".\AE.Z-Image.Studio.Setup.exe"` çalıştır ve çıkan değeri sürüm sayfasındaki `SHA256SUMS.txt` ile karşılaştır.
 3. Sihirbaz bilgisayarını tanır (GPU, VRAM, sürücü, CPU, RAM) ve kartına uygun motoru seçer.
 4. Kurulum yerini seç. Proje bu klasörün içine `z-image-turbo-pascal-4gb` adıyla kurulur. Orijinal projeyi daha önce kurduysan o klasörü seç: eksikler tamamlanır, dosyaların korunur. Modelleri zaten indirdiysen klasörünü göster, yeniden indirilmez.
 5. "Kur" butonuna bas. Kurulum şu adımları kendisi yapar:
@@ -106,8 +106,8 @@ AE Z-Image Studio is a desktop app with its own window, built on top of [alextur
 <p align="center"><img src="images/studio-generate-en.png" width="800" alt="Generate screen"></p>
 
 ### Install
-1. Download `AE Z-Image Studio Setup.exe` (about 4 MB) from [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases).
-2. Run it. The program is not code-signed, so Windows SmartScreen may warn you: click "More info", then "Run anyway". To check that the file was not changed, run `Get-FileHash ".\AE Z-Image Studio Setup.exe"` in PowerShell and compare the value with `SHA256SUMS.txt` on the release page.
+1. Download `AE.Z-Image.Studio.Setup.exe` (about 4 MB) from [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases).
+2. Run it. The program is not code-signed, so Windows SmartScreen may warn you: click "More info", then "Run anyway". To check that the file was not changed, run `Get-FileHash ".\AE.Z-Image.Studio.Setup.exe"` in PowerShell and compare the value with `SHA256SUMS.txt` on the release page.
 3. The wizard checks your PC (GPU, VRAM, driver, CPU, RAM) and picks the engine for your card.
 4. Choose a folder. The project is installed inside it as `z-image-turbo-pascal-4gb`. If you already installed the original project, choose that folder: missing parts are added and your files are kept. If you already have the models, point to their folder and they are not downloaded again.
 5. Click "Install". The setup does these steps itself:
