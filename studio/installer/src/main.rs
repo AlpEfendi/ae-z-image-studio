@@ -590,6 +590,11 @@ fn launch(dir: String) -> Result<(), String> {
 }
 
 #[tauri::command]
+fn quit(app: tauri::AppHandle) {
+    app.exit(0);
+}
+
+#[tauri::command]
 fn open_url(url: String) {
     if url.starts_with("https://") {
         let _ = Command::new("explorer").arg(url).spawn();
@@ -604,7 +609,7 @@ fn main() {
     }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![system_info, inspect, check_models, pick_folder, install, launch, open_url])
+        .invoke_handler(tauri::generate_handler![system_info, inspect, check_models, pick_folder, install, launch, quit, open_url])
         .run(tauri::generate_context!())
         .expect("AE Z-Image Studio Setup");
 }

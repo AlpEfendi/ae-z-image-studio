@@ -240,7 +240,7 @@ listen("finished", async (e) => {
 $("next").onclick = () => {
   if (page === 1) show(2);
   else if (page === 2 || page === 3) start();
-  else if (page === 4) window.close();
+  else if (page === 4) invoke("quit");  // window.close() only closed the web page and left a white window
 };
 $("back").onclick = () => show(1);
 $("browse").onclick = async () => { const p = await invoke("pick_folder"); if (p) setParent(p); };

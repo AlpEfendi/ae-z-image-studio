@@ -79,6 +79,11 @@ fn main() {
                     .inner_size(1500.0, 950.0)
                     .min_inner_size(900.0, 600.0)
                     .center();
+                // set the window icon itself: without it the taskbar shows Windows' cached icon of this exe path,
+                // which kept the old "Z" logo
+                if let Some(i) = app.default_window_icon() {
+                    b = b.icon(i.clone())?;
+                }
                 if let Some(r) = &root {
                     // keep the WebView2 profile inside the Studio folder, like everything else
                     b = b.data_directory(r.join(r"studio\data\webview"));

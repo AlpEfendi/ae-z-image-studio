@@ -3,15 +3,15 @@
   "repo": "https://github.com/AlpEfendi/ae-z-image-studio",
   "version": "1.0.0",
   "assets": {
-    "studio": {
-      "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/ae-studio.zip",
-      "size": 3733544,
-      "sha256": "8eb69489da28a583c4d45c1245a0159214864b0d2792b9255df1e4b5055ead9f"
-    },
     "engine-sm120": {
       "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/engine-sm120.zip",
       "size": 487982815,
       "sha256": "3c23704d7b8a265c2c355c7d333c92cac34e65c4d7048ae57fb2bbae5d7c436a"
+    },
+    "studio": {
+      "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/ae-studio.zip",
+      "size": 3734399,
+      "sha256": "77a061152fecd7ae5ce814f6ed4824cc0bf9bbe4bef6fb834eb0d109dbeb6a3b"
     },
     "engine-turing-ada": {
       "url": "https://github.com/AlpEfendi/ae-z-image-studio/releases/download/v1.0.0/engine-turing-ada.zip",

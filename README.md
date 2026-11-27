@@ -21,8 +21,29 @@ AE Z-Image Studio, [alexturkey/z-image-turbo-pascal-4gb](https://github.com/alex
 - Tek tıkla tam ekran görüntüleme; PNG, JPEG ve WebP dışa aktarma
 - Sistem performansı ve benchmark sayfaları; bu cihazda test edilmiş boyutlar işaretlenir
 
-<p align="center"><img src="images/studio-generate-tr.png" width="800" alt="Görsel Üret ekranı"></p>
-<p align="center"><img src="images/studio-gallery.png" width="800" alt="Galeri"></p>
+### Ekranlar
+
+<table>
+<tr>
+<td align="center" width="50%"><b>Görsel Üret</b><br><img src="images/studio-generate-tr.png" alt="Görsel Üret"></td>
+<td align="center" width="50%"><b>Galeri</b><br><img src="images/studio-gallery.png" alt="Galeri"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Üretim Kuyruğu</b><br><img src="images/studio-queue-tr.png" alt="Üretim Kuyruğu"></td>
+<td align="center" width="50%"><b>Favoriler</b><br><img src="images/studio-favorites-tr.png" alt="Favoriler"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Prompt Kütüphanesi</b><br><img src="images/studio-prompts-tr.png" alt="Prompt Kütüphanesi"></td>
+<td align="center" width="50%"><b>Sistem Performansı</b><br><img src="images/studio-system-tr.png" alt="Sistem Performansı"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Benchmark Merkezi</b><br><img src="images/studio-benchmark-tr.png" alt="Benchmark Merkezi"></td>
+<td align="center" width="50%"><b>Ayarlar</b><br><img src="images/studio-settings-tr.png" alt="Ayarlar"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Hakkında</b><br><img src="images/studio-about-tr.png" alt="Hakkında"></td>
+</tr>
+</table>
 
 ### Kurulum
 1. [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases) sayfasından `AE.Z-Image.Studio.Setup.exe` dosyasını indir (yaklaşık 4 MB).
@@ -103,7 +124,29 @@ AE Z-Image Studio is a desktop app with its own window, built on top of [alextur
 - Click a picture to view it full screen; export to PNG, JPEG or WebP
 - System performance and benchmark pages; sizes tested on this device are marked
 
-<p align="center"><img src="images/studio-generate-en.png" width="800" alt="Generate screen"></p>
+### Screens
+
+<table>
+<tr>
+<td align="center" width="50%"><b>Generate</b><br><img src="images/studio-generate-en.png" alt="Generate"></td>
+<td align="center" width="50%"><b>Gallery</b><br><img src="images/studio-gallery-en.png" alt="Gallery"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Queue</b><br><img src="images/studio-queue-en.png" alt="Queue"></td>
+<td align="center" width="50%"><b>Favorites</b><br><img src="images/studio-favorites-en.png" alt="Favorites"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Prompt Library</b><br><img src="images/studio-prompts-en.png" alt="Prompt Library"></td>
+<td align="center" width="50%"><b>System Performance</b><br><img src="images/studio-system-en.png" alt="System Performance"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Benchmark Center</b><br><img src="images/studio-benchmark-en.png" alt="Benchmark Center"></td>
+<td align="center" width="50%"><b>Settings</b><br><img src="images/studio-settings-en.png" alt="Settings"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>About</b><br><img src="images/studio-about-en.png" alt="About"></td>
+</tr>
+</table>
 
 ### Install
 1. Download `AE.Z-Image.Studio.Setup.exe` (about 4 MB) from [Releases](https://github.com/AlpEfendi/ae-z-image-studio/releases).
